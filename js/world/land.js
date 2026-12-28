@@ -6,9 +6,10 @@
  * between the two family homes to the terrace, which looks west over the
  * marigold field of Our Story (round the origin: the story's havelis and the
  * mandap at z = -29). Beyond the field a level valley holds the
- * celebrations, one after another: the Haldi courtyard of the groom's home,
- * the Baraat's lamp-lit avenue to the hall gate, and the hall itself; past
- * them, the midnight pavilion by its pool (the RSVP). East of the estate,
+ * celebrations, one after another: the Tilak decorated palace chamber, the Haldi
+ * courtyard of the groom's home, the Baraat's lamp-lit avenue to the hall
+ * gate, and the hall itself; past them, the midnight pavilion by its pool
+ * (the RSVP). East of the estate,
  * across the fields, the pin for the venue (the Venue's night map). The land
  * is the story's own ground and colours, flattened where these places stand.
  */
@@ -26,7 +27,8 @@ export var COURT_DAWN = { x: 0, z: 128 };
 export var COURT_MORNING = { x: 0, z: -232 };    // (the footprint the pavilion stands in)
 export var PAVILION = { x: 0, z: -232 };         // the pool's near edge; the pavilion is at z = -252
 export var PIN = { x: 104, z: -168 };            // the venue's pin on the night map
-// The celebrations (each place's origin; see places/haldi.js, baraat.js, hall.js).
+// The celebrations (each place's origin; see places/tilak.js, haldi.js, baraat.js, hall.js).
+export var TILAK = { x: 0, z: -50 };       // the garden's front wall; it runs back to z = -78
 export var HALDI = { x: 0, z: -84 };       // the courtyard's front wall; it runs back to z = -110
 export var BARAAT = { x: 0, z: -126 };     // the avenue's start; the hall gate stands at z = -166
 export var HALL = { x: 0, z: -184 };       // the hall's front step; the stage is at z = -210 (its camera stands past the Baraat gate)
@@ -38,7 +40,7 @@ var FLATS = [COURT_DAWN, COURT_MORNING].map(function (c) {
   return { x0: c.x - COURT.HALF - 2, x1: c.x + COURT.HALF + 2, z0: c.z - COURT.DEPTH - 2, z1: c.z + 12 };
 });
 FLATS.push({ x0: -20, x1: 20, z0: TERRACE.z - 7, z1: COURT_DAWN.z - COURT.DEPTH });
-FLATS.push({ x0: -34, x1: 34, z0: -222, z1: -64 });
+FLATS.push({ x0: -34, x1: 34, z0: -222, z1: -46 });
 
 function storyH(x, z) {
   // Level from the field back to z = 38, so the field can run towards the
@@ -65,7 +67,8 @@ var PATCH = [col('#d8b42c'), col('#e2c43a'), col('#6f8f35'), col('#86a040'), col
 function hash2(a, b) { var h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); }
 function patchwork(x, z) {
   if (z > -42 || z < -380) return null;
-  // Keep the celebrations' own ground (the courts, the avenue, the hall lawn).
+  // Keep the celebrations' own ground (the garden, the courts, the avenue, the hall lawn).
+  if (Math.abs(x) < 15 && z < TILAK.z + 4 && z > TILAK.z - 32) return null;
   if (Math.abs(x) < 15 && z < HALDI.z + 4 && z > HALDI.z - 30) return null;
   if (Math.abs(x) < 13 && z < BARAAT.z + 6 && z > BARAAT.z - 44) return null;
   if (Math.abs(x) < 23 && z < HALL.z + 18 && z > HALL.z - 36) return null;
