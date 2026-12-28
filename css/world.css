@@ -177,6 +177,9 @@ html:has(body.world-on){transition:--world-ink .4s ease,--world-ink-soft .4s eas
 /* The story's portrait sits on the world, framed in gold. */
 .world-on .portrait .frame{border-color:rgba(255,226,170,.6)}
 .world-on .portrait .box{box-shadow:0 22px 60px rgba(26,10,22,.35)}
+/* The names follow the hour's panel ink, so they stay readable day and night. */
+.world-on .portrait .chip{background:var(--panel);border-color:var(--panel-edge);color:var(--ink-strong);text-shadow:none}
+.world-on .portrait .chip .amp{background:none;color:var(--ink-gold);-webkit-text-fill-color:currentColor}
 
 /* ── Legibility (coordinator review of Phase 2) ──
    The details guests must read at a glance (names of parents, places,
@@ -257,7 +260,7 @@ html:has(body.world-on){transition:--world-ink .4s ease,--world-ink-soft .4s eas
 }
 @media (min-width:1024px){.world-on .event .ev-img{min-height:330px}}
 
-.world-on .ev-date{letter-spacing:.24em;font-size:.82rem}
+.world-on .ev-date{letter-spacing:.24em;font-size:.92rem}
 /* The form's glass follows the hour too (cream by day, plum by night). */
 .world-on .rsvp-card{--glass:var(--panel)}
 
@@ -278,11 +281,10 @@ html:has(body.world-on){transition:--world-ink .4s ease,--world-ink-soft .4s eas
 
 /* The footer: a solid panel and the hour's ink for its small lines. */
 .world-on footer .container{--glass:var(--panel)}
-.world-on footer .f-sub,.world-on .credit,.world-on .social a{color:var(--ink-mid);opacity:1}
+.world-on footer .f-sub,.world-on .credit,.world-on .f-welcome{color:var(--ink-mid);opacity:1}
 /* Both names on one line, sized to the footer's panel. */
 .world-on footer .f-name{font-size:clamp(2rem,8.5vw,3.6rem)}
 .world-on .credit a,.world-on .credit b{color:var(--ink-gold);font-weight:600}
-.world-on .social a svg{stroke:var(--ink-gold)}
 .world-on #particles{display:none}
 
 /* ══ The shloka, on the scene ════════════════════════════════════════════

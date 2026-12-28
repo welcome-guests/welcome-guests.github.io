@@ -51,7 +51,7 @@
     ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=1.5;ctx.stroke();
     ctx.restore();
   }
-  var brush=40,tick=0;
+  var brush=72,tick=0;
   function stamp(x,y){
     ctx.globalCompositeOperation="destination-out";
     ctx.beginPath();ctx.arc(x,y,brush/2,0,Math.PI*2);ctx.fill();

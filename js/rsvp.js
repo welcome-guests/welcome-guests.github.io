@@ -4,7 +4,7 @@
 
   // ---- Setup (see README.md → "RSVP setup") ----
   // Web app URL from deploying apps-script/rsvp.gs, e.g. "https://script.google.com/macros/s/…/exec"
-  var RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbzu0Jabva4XvmYrRRS3HW6dKD1TynezegbDzLdKQfXy-8NPc0X8JrXD8m-CXx-m4TcU/exec";
+  var RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbwtdhD-igrgrLlm1rCKUxEJh1e7BVFmepply0hZW6_K4DClJIN2GLigjwQ4oxg3JyCmsw/exec";
 
   var form=document.getElementById("rsvpForm");
   if(!form)return;

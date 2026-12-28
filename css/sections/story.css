@@ -10,7 +10,7 @@
 .portrait .box{position:relative;aspect-ratio:3/4;border-radius:var(--radius-sm);overflow:hidden;background:var(--color-dark2)}
 .portrait .box img{width:100%;height:100%;object-fit:cover}
 .portrait .veil{position:absolute;inset:0;background:linear-gradient(to top,var(--color-surface) 0%,var(--color-surface-xs) 50%,var(--color-surface-sm) 100%)}
-.portrait .chip{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 20px;background:var(--color-surface-dark);border:1px solid var(--color-gold-glow-25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--font-display);font-size:clamp(.95rem,2.5vw,1.3rem);color:var(--color-gold-light)}
+.portrait .chip{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 22px;background:var(--color-surface-dark);border:1px solid var(--color-gold-border-md);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--font-display);font-size:clamp(.95rem,2.5vw,1.3rem);color:var(--color-gold-ink);text-shadow:0 0 4px var(--color-text-glow-strong),0 0 14px var(--color-text-glow-soft)}
 .portrait .chip .amp{font-style:italic;font-size:.8em;background:var(--gradient-rose-joiner);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 2px}
 @media(min-width:1024px){.portrait{margin:0;flex:0 0 38%;max-width:350px}.story-body{flex-direction:row;align-items:center}.stop{flex:1;min-width:0}}
 .chapter{position:relative;display:flex;gap:24px;padding-bottom:clamp(1.6rem,4vw,2.2rem)}
