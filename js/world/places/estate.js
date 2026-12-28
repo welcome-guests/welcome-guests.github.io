@@ -19,7 +19,7 @@ import { THREE, clamp, lerp, smooth, rng, col, box, cyl, Garlands, PointSet, poi
          treeMesh, groundShade, onionDome, shikhara, Q, tag } from '../lib.js';
 import { tinted, merge } from '../../immersive/kit.js';
 import { keyed, cols } from '../timeline.js';
-import { COURT_DAWN, HOMES, TERRACE, STORY, HALDI, BARAAT, HALL, PAVILION, PIN, groundH } from '../land.js';
+import { COURT_DAWN, HOMES, TERRACE, STORY, TILAK, HALDI, BARAAT, HALL, PAVILION, PIN, groundH } from '../land.js';
 
 var C = cols(['px', 'py', 'pz', 'tx', 'ty', 'tz', 'tod']);
 // The Venue's camera: high over the celebrations, the pin to the east.
@@ -155,6 +155,26 @@ export function build(W) {
     for (var z = 22; z > -22; z -= 2.2) { lamp(-1.3, 0.3, z, 0.7); lamp(1.3, 0.3, z, 0.7); }
     for (var k = 0; k < 24; k++) { var a = k / 24 * Math.PI * 2; lamp(Math.cos(a) * 6, 0.3, STORY.MZ + Math.sin(a) * 6, 0.8); }
   });
+  part('tilak', function (g) {
+    // Flat-roofed, carved-pillar palace chamber (no domes or arches).
+    var z1 = TILAK.z - 27, z0 = TILAK.z + 1;
+    box(g, -11.4, 11.4, 0, 0.4, z1, z0, '#e9dcbe');
+    box(g, -11.6, 11.6, 0.4, 7.0, z1 - 0.4, z1, '#eed8b4');
+    box(g, -11.4, -11.0, 0.4, 7.0, z1, z0, '#eed8b4');
+    box(g, 11.0, 11.4, 0.4, 7.0, z1, z0, '#eed8b4');
+    box(g, -11.6, 11.6, 7.0, 7.5, z1 - 0.6, -15, '#9e3b32');
+    box(g, -11.8, 11.8, 7.5, 7.75, z1 - 0.75, -14.8, TRIM);
+    for (var zp = z0 - 2; zp > z1 + 1; zp -= 5.4) {
+      [-10.1, -5.4, 5.4, 10.1].forEach(function (xp) {
+        box(g, xp - 0.36, xp + 0.36, 0.4, 6.6, zp - 0.36, zp + 0.36, '#f7ebd5');
+        box(g, xp - 0.55, xp + 0.55, 6.6, 7.0, zp - 0.55, zp + 0.55, TRIM);
+      });
+      lamp(-7.5, 0.5, zp, 0.8); lamp(7.5, 0.5, zp, 0.8);
+    }
+    box(g, -3.8, 3.8, 0.4, 0.98, TILAK.z - 24.4, TILAK.z - 17.6, '#f7ebd5');
+    box(g, -5.0, 5.0, 0.4, 6.1, z1 + 0.02, z1 + 0.18, '#6d1d28');
+    box(g, -5.2, 5.2, 6.1, 6.36, z1 + 0.01, z1 + 0.28, TRIM);
+  });
   part('haldi', function (g) {
     walledCourt(g, HALDI.x, HALDI.z, HALDI.z - 27, 12, 7.0, '#ebb85e', { floor: '#efd7ae' });
     box(g, -3.0, 3.0, 3.4, 3.7, HALDI.z - 16.3, HALDI.z - 11.7, '#ffcf2e');
@@ -193,7 +213,7 @@ export function build(W) {
   });
 
   // A belt of trees round everything (the map's and the dawn's woods).
-  var avoid = [[0, 105, 20, 30], [0, 63, 14, 10], [0, 50, 12, 9], [0, 0, 26, 50], [0, -97, 15, 16], [0, -146, 14, 24], [0, -197, 13, 16], [0, -242, 10, 14]];
+  var avoid = [[0, 105, 20, 30], [0, 63, 14, 10], [0, 50, 12, 9], [0, 0, 26, 50], [0, -64, 15, 16], [0, -97, 15, 16], [0, -146, 14, 24], [0, -197, 13, 16], [0, -242, 10, 14]];
   for (var t = 0; t < 1400 && treeSpots.length < (small ? 260 : 400); t++) {
     var x = (r() - 0.5) * 120, z = 150 - r() * 410;
     var bad = avoid.some(function (a) { return Math.abs(x - a[0]) < a[2] && Math.abs(z - a[1]) < a[3]; });
@@ -315,7 +335,7 @@ export function build(W) {
   tag(pk.add(mist, 'vec4 place(){ return vec4(position + vec3(sin(uTime * 0.05 + aData.y * 9.0) * 4.0, 0.0, 0.0), 0.22 * (1.0 - uNight) * (1.0 - uMap)); }\n',
     [[HALO_F, 22, 4, 1]]), 'lowSkip');
 
-  var REAL = { court: ['dawn', 'gate'], homes: ['homes'], terrace: ['terrace'], story: ['story'], haldi: ['haldi'], baraat: ['baraat'], hall: ['hall'], pavilion: ['pavilion'] };
+  var REAL = { court: ['dawn', 'gate'], homes: ['homes'], terrace: ['terrace'], story: ['story'], tilak: ['tilak'], haldi: ['haldi'], baraat: ['baraat'], hall: ['hall'], pavilion: ['pavilion'] };
   function realShown(names) {
     for (var i = 0; i < names.length; i++) { var p = W.place(names[i]); if (p && p.group.visible) return true; }
     return false;

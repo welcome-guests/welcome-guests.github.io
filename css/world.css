@@ -8,7 +8,7 @@
    soft halo where it stays legible. The ink follows the hour: the engine
    sets --world-ink, --world-ink-soft, --world-card and --world-halo from
    the sky (dark ink on pale glass by day, cream ink on plum glass at night).
-   The corner florals, DOM butterflies and lotus dividers step aside. */
+   The corner florals and lotus dividers step aside. */
 
 .world-canvas,.world-fade{display:none}
 .world-on .world-canvas{display:block;position:fixed;left:0;top:0;z-index:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
@@ -39,7 +39,7 @@ body.world-on{background:#1a1020}
 @keyframes worldWait{to{transform:rotate(360deg)}}
 
 /* ── Decor that belongs to the cream page ── */
-.world-on .corner-floral,.world-on #flutter,.world-on .lotus-divider{display:none!important}
+.world-on .corner-floral,.world-on .lotus-divider{display:none!important}
 .world-on .glow{display:none}
 .world-on footer{background:transparent}
 
@@ -88,8 +88,11 @@ html:has(body.world-on){transition:--world-ink .4s ease,--world-ink-soft .4s eas
 /* Blocks that had no box of their own get some room inside the glass. */
 .world-on .gan-outer{background:none}
 .world-on .story-head,.world-on .ev-head,.world-on .venue-head,.world-on .rsvp-head{max-width:620px;margin-left:auto;margin-right:auto;padding:clamp(1.3rem,4vw,2rem) clamp(1.1rem,4vw,2rem)}
-.world-on .story-head{margin-bottom:clamp(2.5rem,6vw,4rem)}
-.world-on .ev-head{margin-bottom:clamp(2rem,5vw,3rem)}
+.world-on .story-head{margin-bottom:clamp(1.5rem,4vw,2.75rem)}
+/* Room between "Join Us In Celebration" and the Tilak card so the heading
+   has its own moment and the camera moves through the garden before Tilak. */
+.world-on .ev-head{padding-bottom:0;margin-bottom:clamp(6rem,34svh,16rem)}
+@media(min-width:900px){.world-on .ev-head{margin-bottom:clamp(8rem,48svh,26rem)}}
 .world-on .venue-foot{max-width:640px;margin:26px auto 0;padding:1.2rem 1.6rem}
 .world-on .rsvp-head{margin-bottom:clamp(1.6rem,4vw,2.4rem)}
 .world-on footer .container{max-width:560px;width:calc(100% - 2rem);padding-top:clamp(1.6rem,5vw,2.4rem);padding-bottom:clamp(1.4rem,4vw,2rem)}
@@ -249,7 +252,7 @@ html:has(body.world-on){transition:--world-ink .4s ease,--world-ink-soft .4s eas
 .world-on .event{max-width:560px;margin-left:auto;margin-right:auto}
 @media (min-width:900px){
   .world-on .ev-head{margin-left:0;margin-right:auto}
-  .world-on .event{max-width:720px;margin-left:0;margin-right:auto}
+  .world-on .event{width:min(100%,800px);max-width:800px;margin-left:0;margin-right:auto}
   .world-on .event.rev{margin-left:auto;margin-right:0}
 }
 @media (min-width:1024px){.world-on .event .ev-img{min-height:330px}}

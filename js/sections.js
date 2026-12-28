@@ -4,9 +4,10 @@
    anyone who doesn't think to scroll.
 
    The moments ("beats"), in page order: the shloka, each family, the
-   countdown and Save the Date, Our Story's heading, the portrait, the story's
-   intro, each chapter and the names, the Celebrations heading, each event,
-   the venue's heading, map and address, the RSVP, and the footer.
+   countdown through Save the Date as one moment, Our Story's heading and
+   portrait together, the story's intro, each chapter and the names, the
+   Celebrations heading, each event, the Venue's heading, map and address as
+   one moment, the RSVP, and the footer.
    - With the 3D world (js/world/main.js registers through useWorld()), each
      beat is placed inside its stop's range on the world's timeline, Our Story
      uses its own panels, and a glide waits until the places on its way are
@@ -38,7 +39,7 @@
     function add(key,els,o){
       els=els.filter(function(e){return e&&e.getClientRects().length;});
       if(!els.length&&!(o&&o.y!=null))return;
-      o=o||{}; B.push({key:key,els:els,sec:o.sec||key,stop:o.stop,final:o.final,footer:o.footer,y:o.y});
+      o=o||{}; B.push({key:key,els:els,sec:o.sec||key,stop:o.stop,final:o.final,footer:o.footer,y:o.y,room:o.room});
     }
     add("shloka",[q("#invite .gan-in")],{stop:"shrine"});
     var card=q("#invitation .card");
@@ -60,21 +61,24 @@
       }
     }
     var done_=q("#timerDone");
-    add("countdown",[q(".count-sec .eyebrow"),q(".count-sec .timer"),done_&&!done_.hidden?done_:null],{sec:"terrace",stop:"terrace"});
-    add("save-date",[q(".count-sec .scratch-sec"),q(".count-sec .save-date"),q(".count-sec .cal-links")],{sec:"terrace",stop:"terrace"});
-    add("story-head",[q(".story-head")],{sec:"story-head"});
-    add("portrait",[q(".story-sec .portrait")],{sec:"story-head"});
+    // The whole countdown moment — "Until Two Souls Become One", the tiles,
+    // the scratch heart, "Save The Date" and the calendar links — reads on one
+    // screen, with the eyebrow near the top.
+    add("countdown",[q(".count-sec .eyebrow"),q(".count-sec .timer"),done_&&!done_.hidden?done_:null,
+      q(".count-sec .scratch-sec"),q(".count-sec .save-date"),q(".count-sec .cal-links")],
+      {sec:"terrace",stop:"terrace",room:0.94});
+    // "Our Story" and the couple's portrait belong to the same moment.
+    add("story-head",[q(".story-head"),q(".story-sec .portrait")],{sec:"story-head",room:0.97});
     var sb=world&&world.story&&world.story();
     if(sb)sb.forEach(function(s){add(s.key,[s.el],{sec:"story",y:s.y});});
     else Array.prototype.forEach.call(document.querySelectorAll(".story-sec .stop .chapter"),function(c,i){add("chapter-"+(i+1),[c],{sec:"story"});});
-    add("celebrations",[q(".ev-sec .ev-head")],{stop:"haldi"});
+    add("celebrations",[q(".ev-sec .ev-head")],{stop:"tilak"});
     Array.prototype.forEach.call(document.querySelectorAll(".ev-sec .event"),function(e){
       var h=e.querySelector("h3");
       add("event-"+(h?h.textContent.trim().toLowerCase():"x"),[e],{stop:e.getAttribute("data-stop")});
     });
-    add("venue-head",[q(".venue-head")],{sec:"venue",stop:"venue"});
-    add("map",[q(".venue-sec .map-card")],{sec:"venue",stop:"venue"});
-    add("venue-foot",[q(".venue-foot")],{sec:"venue",stop:"venue"});
+    // The Venue stays one connected moment: heading, map and address together.
+    add("venue",[q(".venue-head"),q(".venue-sec .map-card"),q(".venue-foot")],{sec:"venue",stop:"venue",room:0.96});
     add("rsvp",[q(".rsvp-head"),q("#rsvpForm")],{stop:"rsvp",final:true});
     add("footer",[q("footer")],{footer:true});
     return B;
@@ -103,7 +107,7 @@
     else if(b.y!=null)y=b.y;
     else{
       var r=rectOf(b.els); if(!r)return null;
-      var h=r.bottom-r.top, room=H*(b.final?0.96:0.86);
+      var h=r.bottom-r.top, room=H*(b.room||(b.final?0.96:0.86));
       y=h<=room?(r.top+r.bottom)/2-H/2:r.top-Math.max(12,H*(b.final?0.02:0.07));
       if(world&&b.stop){var rg=world.range(b.stop); if(rg)y=Math.min(Math.max(y,rg[0]),rg[1]);}
     }
@@ -120,10 +124,10 @@
       var last=out[out.length-1];
       if(last&&!last.footer&&!b.footer&&(last.sec===b.sec&&Math.abs(y-last.y)<H*0.15||y<=last.y+Math.max(8,H*0.03))){
         last.key+="+"+b.key; last.els=last.els.concat(b.els); last.final=last.final||b.final;
-        if(b.y==null&&last.yd==null){var y2=place({els:last.els,stop:last.stop,final:last.final},H,M); if(y2!=null)last.y=y2;}
+        if(b.y==null&&last.yd==null){var y2=place({els:last.els,stop:last.stop,final:last.final,room:Math.max(last.room||0,b.room||0)},H,M); if(y2!=null)last.y=y2;}
         return;
       }
-      out.push({key:b.key,y:y,yd:b.y,sec:b.sec,stop:b.stop,els:b.els,final:b.final,footer:b.footer});
+      out.push({key:b.key,y:y,yd:b.y,sec:b.sec,stop:b.stop,els:b.els,final:b.final,footer:b.footer,room:b.room});
     });
     return out;
   }
@@ -132,15 +136,15 @@
   function before(P,y){for(var i=P.length-1;i>=0;i--)if(P[i].y<y-eps())return P[i]; return null;}
 
   // ── The glide ──────────────────────────────────────────────────────────
-  function glideTime(d){return Math.min(4.2,1.1+1.3*Math.sqrt(Math.abs(d)/vh()));}
+  function glideTime(d){return Math.min(7.5,1.8+2.0*Math.sqrt(Math.abs(d)/vh()));}
   // Between two celebrations the camera crosses the estate and the hour
   // changes (morning, sunset, night): those moves get a little more time.
-  var EVENT_SLOW=1.4;
+  var EVENT_SLOW=1.25;
   function isEvent(k){return /^event-/.test(k||"");}
-  // A smooth trapezoid: ease in over a ramp, cruise, ease out (at most 1.2 s each end).
+  // A smooth trapezoid: ease in over a ramp, cruise, ease out (about 1.8 s each end).
   function ease(t,dur){
     if(t<=0)return 0; if(t>=1)return 1;
-    var a=Math.min(0.45,Math.max(0.2,1.2/Math.max(dur,0.01))), v=1/(1-a);
+    var a=Math.min(0.42,Math.max(0.3,1.8/Math.max(dur,0.01))), v=1/(1-a);
     function ramp(x){return v*(x/2-a/(2*Math.PI)*Math.sin(Math.PI*x/a));}
     if(t<a)return ramp(t);
     if(t>1-a)return 1-ramp(1-t);

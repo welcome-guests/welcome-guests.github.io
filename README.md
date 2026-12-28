@@ -1,6 +1,6 @@
 # wedding-invitation
 
-https://kharshit.github.io/wedding/
+https://welcome-guests.github.io/
 
 Harshit & Deeksha's wedding invitation site. Static HTML/CSS/JS, hosted on GitHub Pages.
 
@@ -28,7 +28,7 @@ and the time of day.
 
 ### When the original (cream) site shows instead
 
-The original design (door video, corner flowers, butterflies, cream cards)
+The original design (door video, corner flowers, cream cards)
 is the fallback. It shows when:
 
 1. the browser can't run WebGL, or the guest has asked sites to save data
@@ -69,7 +69,7 @@ There are three levels: **high**, **medium** and **low**.
 - It never steps back up during a visit, and a drop is applied quietly
   during a camera move.
 - To force a level for testing, add `?tier=high`, `?tier=medium` or
-  `?tier=low` to the URL, e.g. `https://kharshit.github.io/wedding/?tier=low`.
+  `?tier=low` to the URL, e.g. `https://welcome-guests.github.io/?tier=low`.
 
 **What looks different on medium** (compared with high)
 
