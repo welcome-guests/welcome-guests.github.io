@@ -80,7 +80,8 @@
     // The Venue stays one connected moment: heading, map and address together.
     add("venue",[q(".venue-head"),q(".venue-sec .map-card"),q(".venue-foot")],{sec:"venue",stop:"venue",room:0.96});
     add("rsvp",[q(".rsvp-head"),q("#rsvpForm")],{stop:"rsvp",final:true});
-    add("footer",[q("footer")],{footer:true});
+    // The closing card lands centred on screen, not pinned to the bottom.
+    add("footer",[q("footer .container")],{stop:"dawn",final:true,room:0.9});
     return B;
   }
   // Where a .reveal element (or one inside it) will sit once it has risen
